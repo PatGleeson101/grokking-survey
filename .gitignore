@@ -1,0 +1,10 @@
+.DS_Store
+
+**/__pycache__/
+
+slurm_out/
+results/
+figures/
+
+datasets/*
+!datasets/stopwords.txt
