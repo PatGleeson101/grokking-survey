@@ -1,4 +1,4 @@
-# MLP trained to classify MNIST digits. Based on Liu et al 2022
+# MLP trained to classify MNIST digits. Based on Liu et al 2023
 # (https://github.com/KindXiaoming/Omnigrok/blob/main/mnist/grokking/mnist-grokking.ipynb)
 import torch
 import torch.nn as nn

@@ -1,5 +1,5 @@
 # Graph convolutional network trained to predict molecular polarisability
-# on the QM9 dataset. Based on Liu et al 2022 (https://github.com/KindXiaoming/Omnigrok/blob/main/qm9/grokking/qm9-grokking.ipynb)
+# on the QM9 dataset. Based on Liu et al 2023 (https://github.com/KindXiaoming/Omnigrok/blob/main/qm9/grokking/qm9-grokking.ipynb)
 
 import torch
 from torch_geometric.datasets import QM9

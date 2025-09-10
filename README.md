@@ -71,17 +71,17 @@ run.data['train_epochs'] # Epochs at which they were recorded
 ## Repository contents
 This repository reproduces the following setups:
 
-- One-layer transformer on modular addition ([Nanda et al. 2022](https://openreview.net/forum?id=9XFSbDPmdW)): `transformer_modular_addition`
+- One-layer transformer on modular addition ([Nanda et al. 2023](https://openreview.net/forum?id=9XFSbDPmdW)): `transformer_modular_addition`
 - Two-layer transformer on modular addition ([Power et al. 2022](http://arxiv.org/abs/2201.02177))
-- MLP on MNIST ([Liu et al. 2022](https://openreview.net/forum?id=zDiHoIWa0q1))
-- MLP student-teacher setup ([Liu et al. 2022](https://openreview.net/forum?id=zDiHoIWa0q1))
-- LSTM on IMDB sentiment classification ([Liu et al. 2022](https://openreview.net/forum?id=zDiHoIWa0q1))
+- MLP on MNIST ([Liu et al. 2023](https://openreview.net/forum?id=zDiHoIWa0q1))
+- MLP student-teacher setup ([Liu et al. 2023](https://openreview.net/forum?id=zDiHoIWa0q1))
+- LSTM on IMDB sentiment classification ([Liu et al. 2023](https://openreview.net/forum?id=zDiHoIWa0q1))
     - **Note**: for this experiment, you'll need to download `IMDB Dataset.csv` from [here](https://www.kaggle.com/datasets/lakshmi25npathi/imdb-dataset-of-50k-movie-reviews) into `datasets/IMDB Dataset.csv`
-- Graph convolutional network on QM9 ([Liu et al. 2022](https://openreview.net/forum?id=zDiHoIWa0q1))
-- MLP on sparse parities ([Barak et al 2022](https://openreview.net/forum?id=8XWP2ewX-im))
+- Graph convolutional network on QM9 ([Liu et al. 2023](https://openreview.net/forum?id=zDiHoIWa0q1))
+- MLP on sparse parities ([Barak et al. 2022](https://openreview.net/forum?id=8XWP2ewX-im))
 - MLP on modular addition ([Gromov 2023](http://arxiv.org/abs/2301.02679))
-- MLP on polynomial regression ([Kumar et al. 2023](https://openreview.net/forum?id=vt5mnLVIVo))
-- Linear student-teacher setup ([Levi et al. 2023](https://openreview.net/forum?id=GH2LYb9XV0&noteId=4kjID7rnuA))
+- MLP on polynomial regression ([Kumar et al. 2024](https://openreview.net/forum?id=vt5mnLVIVo))
+- Linear student-teacher setup ([Levi et al. 2024](https://openreview.net/forum?id=GH2LYb9XV0&noteId=4kjID7rnuA))
 
 The repository is structured as follows:
 ```
@@ -99,14 +99,17 @@ slurm/                      # SLURM scripts
 
 ## SLURM scripts
 
-The `slurm/` directory contains SLURM scripts designed for the compute cluster at the Sainsbury Wellcome Centre / Gatsby Computational Neuroscience Unit. For convenience, these scripts:
+
+The `slurm/` directory contains SLURM scripts designed for the compute cluster at the Sainsbury Wellcome Centre / Gatsby Computational Neuroscience Unit.
+
+For convenience, some of these scripts (`power, tma, mlp-sp, mlp-mnist`) will also:
 
 1. Pass arguments to the corresponding Python script, e.g.
 ```bash
 sbatch slurm/tma.sh --n_epochs=50000 
 ```
 
-2. Will expand `SLURM_ARRAY_TASK_ID` in the arguments, so you can run experiments in parallel with e.g. different seeds:
+2. Expand `SLURM_ARRAY_TASK_ID` in the arguments, so you can run experiments in parallel with e.g. different seeds:
 ```bash
 sbatch --array=1-10 slurm/tma.sh --seed=SLURM_ARRAY_TASK_ID
 ```

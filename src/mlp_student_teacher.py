@@ -1,4 +1,4 @@
-# MLP student-teacher task. Based on Liu et al 2022
+# MLP student-teacher task. Based on Liu et al 2023
 # (https://github.com/KindXiaoming/Omnigrok/blob/main/teacher-student/grokking/regression_grokking.ipynb) 
 
 import torch
